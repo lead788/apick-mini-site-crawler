@@ -1,0 +1,25 @@
+{
+  "name": "apick-mini-site-crawler",
+  "version": "1.0.0",
+  "description": "미니 사이트 크롤러 — 시작 URL 에서 링크를 따라 몇 장의 페이지를 읽어 제목·상태·응답시간을 표로 만듭니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "mini-site-crawler": "bin/mini-site-crawler.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/mini-site-crawler.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "web",
+    "crawl"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

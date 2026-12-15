@@ -1,0 +1,85 @@
+{
+  "id": "apick-mini-site-crawler",
+  "bin": "mini-site-crawler",
+  "title": "미니 사이트 크롤러",
+  "description": "시작 URL 에서 링크를 따라 몇 장의 페이지를 읽어 제목·상태·응답시간을 표로 만듭니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [
+    {
+      "name": "count",
+      "help": "최대 페이지 수",
+      "default": "5"
+    },
+    {
+      "name": "depth",
+      "help": "최대 깊이",
+      "default": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/web_crawl",
+      "params": {
+        "url": "{input}",
+        "limit": "{opt.count}",
+        "max_depth": "{opt.depth}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "시작",
+      "path": [
+        "$input"
+      ]
+    },
+    {
+      "name": "URL",
+      "path": [
+        "url"
+      ]
+    },
+    {
+      "name": "제목",
+      "path": [
+        "title"
+      ],
+      "fmt": "cut:50"
+    },
+    {
+      "name": "상태",
+      "path": [
+        "status_code"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "응답(ms)",
+      "path": [
+        "elapsed_ms"
+      ],
+      "fmt": "num"
+    }
+  ],
+  "rows": {
+    "path": [
+      "pages"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count",
+      "title": "읽은 페이지"
+    },
+    {
+      "type": "avg",
+      "col": "응답(ms)",
+      "title": "평균 응답(ms)"
+    }
+  ]
+}

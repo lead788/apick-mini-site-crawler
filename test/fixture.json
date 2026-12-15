@@ -1,0 +1,50 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "https://example.com"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/web_crawl": {
+      "success": 1,
+      "start_url": "https://example.com/",
+      "pages": [
+        {
+          "url": "https://example.com/",
+          "title": "Example Domain",
+          "markdown": "# Example",
+          "status_code": 200,
+          "elapsed_ms": 46
+        }
+      ],
+      "total": 1,
+      "failed": [],
+      "failed_count": 0,
+      "truncated": false
+    }
+  },
+  "expect": {
+    "제목": "Example Domain",
+    "상태": 200
+  },
+  "expectedRows": [
+    {
+      "입력값": "https://example.com",
+      "시작": "https://example.com/",
+      "URL": "https://example.com/",
+      "제목": "Example Domain",
+      "상태": 200,
+      "응답(ms)": 46,
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/web_crawl"
+  ],
+  "expectedFirstParams": {
+    "url": "https://example.com/",
+    "limit": "5",
+    "max_depth": "1"
+  }
+}
